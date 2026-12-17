@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PSO Management</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+.container{
+max-width:1000px;
+margin:auto;
+padding:20px;
+}
+
+form{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+}
+
+input,textarea,button{
+padding:12px;
+border:1px solid #ccc;
+border-radius:8px;
+}
+
+button{
+background:#0f8f4d;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+.full{
+grid-column:1/3;
+}
+
+table{
+width:100%;
+margin-top:30px;
+border-collapse:collapse;
+}
+
+th,td{
+border:1px solid #ddd;
+padding:10px;
+}
+
+th{
+background:#0f8f4d;
+color:white;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>PSO Doctor Visit Management</h2>
+
+<form id="psoForm">
+
+<input
+type="text"
+id="pso_name"
+placeholder="PSO Name"
+required>
+
+<input
+type="text"
+id="doctor_name"
+placeholder="Doctor Name"
+required>
+
+<input
+type="text"
+id="phone"
+placeholder="Doctor Phone">
+
+<input
+type="text"
+id="address"
+placeholder="Doctor Address">
+
+<input
+type="date"
+id="visit_date">
+
+<input
+type="number"
+id="referral_sent"
+placeholder="Referral Count">
+
+<textarea
+id="feedback"
+class="full"
+placeholder="Feedback / Meeting Notes">
+</textarea>
+
+<button
+type="submit"
+class="full">
+
+Save Visit
+
+</button>
+
+</form>
+
+<hr>
+
+<h3>Visit Records</h3>
+
+<table id="psoTable"></table>
+
+</div>
+
+<script src="main.js"></script>
+
+</body>
+</html>

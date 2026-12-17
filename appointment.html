@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Appointment Management</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+.container{
+max-width:1200px;
+margin:auto;
+padding:20px;
+}
+
+form{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+}
+
+input,
+select,
+textarea,
+button{
+padding:12px;
+border:1px solid #ccc;
+border-radius:8px;
+font-size:15px;
+}
+
+textarea{
+min-height:80px;
+resize:vertical;
+}
+
+button{
+background:#0f8f4d;
+color:white;
+border:none;
+cursor:pointer;
+font-weight:bold;
+}
+
+button:hover{
+background:#0a6c39;
+}
+
+.full{
+grid-column:1/3;
+}
+
+table{
+width:100%;
+margin-top:30px;
+border-collapse:collapse;
+}
+
+th,td{
+border:1px solid #ddd;
+padding:10px;
+text-align:center;
+}
+
+th{
+background:#0f8f4d;
+color:white;
+}
+
+h2{
+margin-bottom:20px;
+color:#0f8f4d;
+}
+
+@media(max-width:768px){
+
+form{
+grid-template-columns:1fr;
+}
+
+.full{
+grid-column:1;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Appointment / OPD Management</h2>
+
+<form id="appointmentForm">
+
+<input
+type="text"
+id="uhid"
+placeholder="UHID Number">
+
+<input
+type="text"
+id="patient_name"
+placeholder="Patient Name"
+required>
+
+<input
+type="text"
+id="phone"
+placeholder="Mobile Number"
+required>
+
+<input
+type="text"
+id="doctor_name"
+placeholder="Consultant Doctor"
+required>
+
+<select id="patient_type">
+
+<option value="OPD">
+OPD Patient
+</option>
+
+<option value="IPD">
+IPD Patient
+</option>
+
+</select>
+
+<input
+type="number"
+id="consultation_fee"
+placeholder="Consultation Fee">
+
+<input
+type="date"
+id="appointment_date"
+required>
+
+<input
+type="time"
+id="appointment_time"
+required>
+
+<input
+type="text"
+id="referred_by"
+placeholder="Referred By Doctor">
+
+<textarea
+id="complaint"
+class="full"
+placeholder="Patient Complaint">
+</textarea>
+
+<button
+type="submit"
+class="full">
+
+Book Appointment
+
+</button>
+
+</form>
+
+<hr>
+
+<h3>Appointment List</h3>
+
+<table id="appointmentTable">
+
+<tr>
+
+<th>UHID</th>
+
+<th>Name</th>
+
+<th>Mobile</th>
+
+<th>Doctor</th>
+
+<th>Type</th>
+
+<th>Fee</th>
+
+<th>Date</th>
+
+<th>Time</th>
+
+<th>Referral</th>
+
+</tr>
+
+</table>
+
+</div>
+
+<script src="main.js"></script>
+
+</body>
+</html>

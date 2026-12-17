@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Patient Discharge</title>
+
+<style>
+
+.container{
+max-width:1100px;
+margin:auto;
+padding:20px;
+}
+
+h2{
+text-align:center;
+color:#0f8f4d;
+margin-bottom:20px;
+}
+
+form{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+}
+
+input,
+textarea,
+button{
+padding:12px;
+border:1px solid #ccc;
+border-radius:8px;
+font-size:15px;
+}
+
+textarea{
+min-height:100px;
+resize:vertical;
+}
+
+button{
+background:#0f8f4d;
+color:white;
+border:none;
+cursor:pointer;
+font-weight:bold;
+}
+
+button:hover{
+background:#0a6c39;
+}
+
+.full{
+grid-column:1/3;
+}
+
+table{
+width:100%;
+margin-top:30px;
+border-collapse:collapse;
+}
+
+th,
+td{
+border:1px solid #ddd;
+padding:10px;
+text-align:center;
+}
+
+th{
+background:#0f8f4d;
+color:white;
+}
+
+@media(max-width:768px){
+
+form{
+grid-template-columns:1fr;
+}
+
+.full{
+grid-column:1;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Patient Discharge Management</h2>
+
+<form id="dischargeForm">
+
+<input
+type="text"
+id="uhid"
+placeholder="UHID Number"
+required>
+
+<input
+type="text"
+id="patient_name"
+placeholder="Patient Name"
+required>
+
+<input
+type="date"
+id="admission_date"
+required>
+
+<input
+type="date"
+id="discharge_date"
+required>
+
+<input
+type="text"
+id="doctor_name"
+placeholder="Consultant Doctor">
+
+<input
+type="text"
+id="final_diagnosis"
+placeholder="Final Diagnosis">
+
+<input
+type="date"
+id="next_followup">
+
+<input
+type="text"
+id="condition_at_discharge"
+placeholder="Condition At Discharge">
+
+<textarea
+id="treatment_given"
+class="full"
+placeholder="Treatment Given">
+</textarea>
+
+<textarea
+id="discharge_advice"
+class="full"
+placeholder="Discharge Advice">
+</textarea>
+
+<button
+type="submit"
+class="full">
+
+Discharge Patient
+
+</button>
+
+</form>
+
+<hr>
+
+<h2>Discharge History</h2>
+
+<table id="dischargeTable">
+
+<tr>
+<th>UHID</th>
+<th>Patient</th>
+<th>Doctor</th>
+<th>Admission</th>
+<th>Discharge</th>
+<th>Follow-up</th>
+</tr>
+
+</table>
+
+</div>
+
+<script src="main.js"></script>
+
+</body>
+</html>
